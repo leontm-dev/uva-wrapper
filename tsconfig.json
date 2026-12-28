@@ -1,13 +1,12 @@
 {
   "compilerOptions": {
-    "lib": ["ESNext"],
-    "target": "ESNext",
+    "lib": ["ESNext", "DOM"],
+    "target": "ES2022",
     "module": "Preserve",
-    "moduleDetection": "force",
-    "allowJs": true,
-    "types": ["bun"],
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "types": ["node"],
     "moduleResolution": "bundler",
-    "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "noEmit": true,
     "strict": true,
@@ -18,5 +17,7 @@
     "noUnusedLocals": false,
     "noUnusedParameters": false,
     "noPropertyAccessFromIndexSignature": false
-  }
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["node_modules", "dist", "test"]
 }
