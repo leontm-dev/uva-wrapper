@@ -20,15 +20,13 @@
   },
   "license": "MIT",
   "description": "A type-safe API wrapper for Henrik3's unofficial-valorant-api",
-  "dependencies": {},
   "bugs": {
     "email": "lanneken09@gmail.com",
     "url": "https://github.com/leontm-dev/uva-wrapper/issues"
   },
   "devDependencies": {
-    "@jest/globals": "^30.4.1",
+    "@types/bun": "^1.5.0",
     "@types/node": "^26.1.1",
-    "jest": "^30.4.2",
     "ts-node": "^10.9.2",
     "typescript": "7.1.2"
   },
