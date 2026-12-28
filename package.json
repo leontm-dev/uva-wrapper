@@ -10,7 +10,8 @@
   ],
   "scripts": {
     "build": "tsup src/index.ts --format esm,cjs --sourcemap --clean && node ./node_modules/typescript/bin/tsc -p tsconfig.build.json",
-    "typecheck": "node ./node_modules/typescript/bin/tsc --noEmit"
+    "typecheck": "node ./node_modules/typescript/bin/tsc --noEmit",
+    "typecheck:test": "node ./node_modules/typescript/bin/tsc -p test/tsconfig.json"
   },
   "keywords": [
     "valorant",
@@ -49,5 +50,8 @@
     "tsup": "^9.0.0",
     "typescript": "7.1.2"
   },
-  "readme": "https://github.com/leontm-dev/uva-wrapper/blob/main/README.md"
+  "readme": "https://github.com/leontm-dev/uva-wrapper/blob/main/README.md",
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
 }
