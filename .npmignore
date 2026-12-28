@@ -3,3 +3,6 @@
 .gitignore
 ./src
 test.ts
+vite.config.ts
+./test
+.env.test
