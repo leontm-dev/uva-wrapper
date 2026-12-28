@@ -5,8 +5,9 @@ import { v1_AccountCategory } from "../../../src/account/v1";
 describe("v1_AccountCategory", () => {
   const v1_accountCategory = new UnofficialValorantAPI("").Account.v1;
 
-  test("is present", () => {
+  test("is defined", () => {
     expect(v1_accountCategory).toBeInstanceOf(v1_AccountCategory);
+    expect(v1_AccountCategory).toBeDefined();
   });
 
   test("has getByPuuid function", () => {
