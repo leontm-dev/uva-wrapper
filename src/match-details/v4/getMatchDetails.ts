@@ -5,7 +5,7 @@ export async function v4_getMatchDetails(
   affinity: string,
   matchId: string,
 ) {
-  return await doApiRequest(
+  return await doApiRequest<v4_getMatchDetails_ResponseData>(
     apiKey,
     `/valorant/v4/match/${affinity}/${matchId}`,
     {},
@@ -67,7 +67,7 @@ export interface v4_getMatchDetails_ResponseData {
   metadata: {
     game_length_in_ms: number;
     game_version: string;
-    is_completed: number;
+    is_completed: boolean;
     map: {
       id: string;
       name: string;

@@ -1,7 +1,7 @@
 import { doApiRequest } from "../../lib/request-handler";
 
 export async function v2_getMatchDetails(apiKey: string, matchId: string) {
-  return await doApiRequest(
+  return await doApiRequest<v2_getMatchDetails_ResponseData>(
     apiKey,
     `/valorant/v2/match/${matchId}`,
     {},
