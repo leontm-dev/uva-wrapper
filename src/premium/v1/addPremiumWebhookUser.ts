@@ -1,5 +1,5 @@
 import { doApiRequest } from "../../lib/request-handler";
-import { DefaultErrorsResponse } from "../../types/response.type";
+import type { DefaultErrorsResponse } from "../../types/response.type";
 
 export async function v1_addPremiumWebhookUser(
   apiKey: string,
