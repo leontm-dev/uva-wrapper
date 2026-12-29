@@ -1,3 +1,5 @@
+import type { Affinity } from "../../types/affinity.type";
+import type { Platform } from "../../types/platform.type";
 import { v3_getMMRByName } from "./getMMRByName";
 import { v3_getMMRByPuuid } from "./getMMRByPuuid";
 
@@ -13,8 +15,8 @@ export class v3_MMRCategory {
    * @returns MMR data retrieved successfully
    */
   async getByName(
-    affinity: string,
-    platform: string,
+    affinity: Affinity,
+    platform: Platform,
     name: string,
     tag: string,
   ) {
@@ -28,7 +30,7 @@ export class v3_MMRCategory {
    * @param puuid Player UUID
    * @returns MMR data retrieved successfully
    */
-  async getByPuuid(affinity: string, platform: string, puuid: string) {
+  async getByPuuid(affinity: Affinity, platform: Platform, puuid: string) {
     return await v3_getMMRByPuuid(this.apiKey, affinity, platform, puuid);
   }
 }
