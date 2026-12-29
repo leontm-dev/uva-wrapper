@@ -43,4 +43,21 @@ export interface v2_getStoredMMRHistoryByName {
     name: string;
   };
   was_derank_protected: boolean;
+  afk_penalty: number | null;
+  competitive_movement: string | null;
+  is_placement_match: boolean | null;
+  /**
+   * Match duration in milliseconds; null when unavailable.
+   */
+  match_length: number | null;
+  new_map_incentive_rr_forgiven: number | null;
+  queue_id: string | null;
+  rr_before_update: number | null;
+  rr_penalty: number | null;
+  rr_performance_bonus: number | null;
+  tier_before_update: {
+    id: number;
+    name: string;
+  } | null;
+  was_derank_protection_replenished: boolean | null;
 }
