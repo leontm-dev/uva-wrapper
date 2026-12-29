@@ -1,3 +1,4 @@
+import type { Affinity } from "../../types/affinity.type";
 import { v1_getMMRHistoryByName } from "./getMMRHistoryByName";
 import { v1_getMMRHistoryByPuuid } from "./getMMRHistoryByPuuid";
 
@@ -11,7 +12,7 @@ export class v1_MMRHistoryCategory {
    * @param tag Riot ID tag
    * @returns MMR history retrieved successfully
    */
-  async getByName(affinity: string, name: string, tag: string) {
+  async getByName(affinity: Affinity, name: string, tag: string) {
     return await v1_getMMRHistoryByName(this.apiKey, affinity, name, tag);
   }
 
@@ -21,7 +22,7 @@ export class v1_MMRHistoryCategory {
    * @param puuid Player UUID
    * @returns MMR history retrieved successfully
    */
-  async getByPuuid(affinity: string, puuid: string) {
+  async getByPuuid(affinity: Affinity, puuid: string) {
     return await v1_getMMRHistoryByPuuid(this.apiKey, affinity, puuid);
   }
 }
