@@ -730,12 +730,13 @@ var v3_MatchesCategory = class {
 };
 
 // src/matches/v4/getMatchesByName.ts
-async function v4_getMatchesByName(apiKey, affinity, platform, name, tag, mode, map, size, start) {
+async function v4_getMatchesByName(apiKey, affinity, platform, name, tag, mode, queue, map, size, start) {
   return await doApiRequest(
     apiKey,
     `/valorant/v4/matches/${affinity}/${platform}/${name}/${tag}`,
     {
       mode,
+      queue,
       map,
       size: size?.toString(),
       start: start?.toString()
@@ -745,12 +746,13 @@ async function v4_getMatchesByName(apiKey, affinity, platform, name, tag, mode, 
 }
 
 // src/matches/v4/getMatchesByPuuid.ts
-async function v4_getMatchesByPuuid(apiKey, affinity, platform, puuid, mode, map, size, start) {
+async function v4_getMatchesByPuuid(apiKey, affinity, platform, puuid, mode, queue, map, size, start) {
   return await doApiRequest(
     apiKey,
     `/valorant/v4/by-puuid/matches/${affinity}/${platform}/${puuid}`,
     {
       mode,
+      queue,
       map,
       size: size?.toString(),
       start: start?.toString()
@@ -766,18 +768,29 @@ var v4_MatchesCategory = class {
   }
   apiKey;
   /**
-   * @link https://docs.henrikdev.xyz/api-reference/valorant/get-matches-by-name-v4
-   * @param affinity Region/affinity (e.g., na, eu, ap, kr)
-   * @param platform Platform (pc, console)
-   * @param name Riot ID name
-   * @param tag Riot ID tag
-   * @param mode Game mode filter (optional)
-   * @param map Map filter (optional)
-   * @param size Number of results (optional)
-   * @param start Start index for pagination (optional)
-   * @returns Match history retrieved successfully
-   */
-  async getByName(affinity, platform, name, tag, mode, map, size, start) {
+     * @link https://docs.henrikdev.xyz/api-reference/valorant/get-matches-by-name-v4
+     * @param affinity Region/affinity; case-insensitive
+  Valorant affinity. Inputs are case-insensitive.
+  Available options: na, 
+  eu, 
+  ap, 
+  kr, 
+  br, 
+  latam 
+     * @param platform Platform; case-insensitive
+  Public Valorant platform. Inputs are case-insensitive; individual console brands are not accepted.
+  Available options: pc, 
+  console 
+     * @param name Riot ID name
+     * @param tag Riot ID tag
+     * @param mode Current catalog queue ID or legacy mode name; must resolve to the same queue when queue is also supplied.
+     * @param queue Validated alias of mode; current catalog queue IDs and legacy mode names are accepted.
+     * @param map Map display name, matched case-insensitively.
+     * @param size Positive integer result count; values above 10 are capped at 10.
+     * @param start Zero-based offset; start plus capped size must fit a signed 32-bit integer.
+     * @returns Match history retrieved successfully
+     */
+  async getByName(affinity, platform, name, tag, mode, queue, map, size, start) {
     return await v4_getMatchesByName(
       this.apiKey,
       affinity,
@@ -785,29 +798,42 @@ var v4_MatchesCategory = class {
       name,
       tag,
       mode,
+      queue,
       map,
       size,
       start
     );
   }
   /**
-   * @link https://docs.henrikdev.xyz/api-reference/valorant/get-matches-by-puuid-v4
-   * @param affinity Region/affinity (e.g., na, eu, ap, kr)
-   * @param platform Platform (pc, console)
-   * @param puuid Player UUID
-   * @param mode Game mode filter (optional)
-   * @param map Map filter (optional)
-   * @param size Number of results (optional)
-   * @param start Start index for pagination (optional)
-   * @returns Match history retrieved successfully
-   */
-  async getByPuuid(affinity, platform, puuid, mode, map, size, start) {
+     * @link https://docs.henrikdev.xyz/api-reference/valorant/get-matches-by-puuid-v4
+     * @param affinity Region/affinity; case-insensitive
+  Valorant affinity. Inputs are case-insensitive.
+  Available options: na, 
+  eu, 
+  ap, 
+  kr, 
+  br, 
+  latam 
+     * @param platform Platform; case-insensitive
+  Public Valorant platform. Inputs are case-insensitive; individual console brands are not accepted.
+  Available options: pc, 
+  console 
+     * @param puuid Player UUID
+     * @param mode Current catalog queue ID or legacy mode name; must resolve to the same queue when queue is also supplied.
+     * @param queue Validated alias of mode; current catalog queue IDs and legacy mode names are accepted.
+     * @param map Map display name, matched case-insensitively.
+     * @param size Positive integer result count; values above 10 are capped at 10.
+     * @param start Zero-based offset; start plus capped size must fit a signed 32-bit integer.
+     * @returns Match history retrieved successfully
+     */
+  async getByPuuid(affinity, platform, puuid, mode, queue, map, size, start) {
     return await v4_getMatchesByPuuid(
       this.apiKey,
       affinity,
       platform,
       puuid,
       mode,
+      queue,
       map,
       size,
       start
@@ -1339,14 +1365,140 @@ var v1_PremierCategory = class {
   }
 };
 
+// src/premier/v2/getLiveById.ts
+async function v2_getLivePremierTeamById(apiKey, affinity, id) {
+  return await doApiRequest(
+    apiKey,
+    `/valorant/v2/premier/teams/${affinity}/${id}`,
+    {},
+    { method: "GET" }
+  );
+}
+
+// src/premier/v2/getLiveByName.ts
+async function v2_getLivePremierTeamByName(apiKey, affinity, name, tag) {
+  return await doApiRequest(
+    apiKey,
+    `/valorant/v2/premier/teams/${affinity}/${name}/${tag}`,
+    {},
+    { method: "GET" }
+  );
+}
+
+// src/premier/v2/getLiveByPlayerName.ts
+async function v2_getLivePremierTeamByPlayerName(apiKey, affinity, name, tag) {
+  return await doApiRequest(
+    apiKey,
+    `/valorant/v2/premier/players/${affinity}/${name}/${tag}`,
+    {},
+    { method: "GET" }
+  );
+}
+
+// src/premier/v2/getLiveByPuuid.ts
+async function v2_getLivePremierTeamByPuuid(apiKey, affinity, puuid) {
+  return await doApiRequest(
+    apiKey,
+    `/valorant/v2/premier/players/${affinity}/${puuid}`,
+    {},
+    { method: "GET" }
+  );
+}
+
+// src/premier/v2/index.ts
+var v2_PremierCategory = class {
+  constructor(apiKey) {
+    this.apiKey = apiKey;
+  }
+  apiKey;
+  /**
+     * @link https://docs.henrikdev.xyz/api-reference/valorant/get-live-premier-team-by-id-v2
+     * @param affinity Region/affinity; case-insensitive
+  Valorant affinity. Inputs are case-insensitive.
+  Available options: na, 
+  eu, 
+  ap, 
+  kr, 
+  br, 
+  latam 
+     * @param teamId Team UUID
+     * @returns Premier team retrieved successfully
+     */
+  async getById(affinity, teamId) {
+    return await v2_getLivePremierTeamById(this.apiKey, affinity, teamId);
+  }
+  /**
+     * @link https://docs.henrikdev.xyz/api-reference/valorant/get-live-premier-team-by-team-name-v2
+     * @param affinity Region/affinity; case-insensitive
+  Valorant affinity. Inputs are case-insensitive.
+  Available options: na, 
+  eu, 
+  ap, 
+  kr, 
+  br, 
+  latam 
+     * @param teamName Premier team name
+     * @param teamTag Premier team tag
+     * @returns Premier team retrieved successfully
+     */
+  async getByName(affinity, teamName, teamTag) {
+    return await v2_getLivePremierTeamByName(
+      this.apiKey,
+      affinity,
+      teamName,
+      teamTag
+    );
+  }
+  /**
+     * @link https://docs.henrikdev.xyz/api-reference/valorant/get-live-premier-team-by-player-puuid-v2?playground=open
+     * @param affinity Region/affinity; case-insensitive
+  Valorant affinity. Inputs are case-insensitive.
+  Available options: na, 
+  eu, 
+  ap, 
+  kr, 
+  br, 
+  latam 
+     * @param puuid Player UUID
+     * @returns Player's Premier team retrieved successfully
+     */
+  async getByPuuid(affinity, puuid) {
+    return await v2_getLivePremierTeamByPuuid(this.apiKey, affinity, puuid);
+  }
+  /**
+     * @link https://docs.henrikdev.xyz/api-reference/valorant/get-live-premier-team-by-player-riot-id-v2
+     * @param affinity Region/affinity; case-insensitive
+  Valorant affinity. Inputs are case-insensitive.
+  Available options: na, 
+  eu, 
+  ap, 
+  kr, 
+  br, 
+  latam 
+     * @param playerName Player Riot ID name
+     * @param playerTag Player Riot ID tag
+     * @returns Player's Premier team retrieved successfully
+     */
+  async getByPlayerName(affinity, playerName, playerTag) {
+    return await v2_getLivePremierTeamByPlayerName(
+      this.apiKey,
+      affinity,
+      playerName,
+      playerTag
+    );
+  }
+};
+
 // src/premier/index.ts
 var PremierCategory = class {
   constructor(apiKey) {
     this.apiKey = apiKey;
     this.v1 = new v1_PremierCategory(this.apiKey);
+    this.v2 = new v2_PremierCategory(this.apiKey);
   }
   apiKey;
   v1;
+  v2;
 };
 
 // src/premier-history/v1/getPremierTeamHistoryById.ts
