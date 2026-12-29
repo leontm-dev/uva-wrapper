@@ -39,7 +39,7 @@ describe("v3_MMRCategory.getByName", () => {
     expect(result.data.current.rr).toBeNumber();
     expect(result.data.current.tier).toBeObject();
     expect(result.data.current.tier.name).toBeString();
-    expect(result.data.current.tier.id).toBeString();
+    expect(result.data.current.tier.id).toBeNumber();
     expect(result.data.peak).toBeDefined();
     if (result.data.peak) {
       expect(result.data.peak.ranking_schema).toBeString();
