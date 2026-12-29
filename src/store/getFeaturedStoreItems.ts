@@ -1,5 +1,5 @@
 import { doApiRequest } from "../lib/request-handler";
-import { DefaultErrorsResponse } from "../types/response.type";
+import { type DefaultApiResponse } from "../types/response.type";
 
 export async function getFeaturedStoreItems(
   apiKey: string,
@@ -10,7 +10,7 @@ export async function getFeaturedStoreItems(
     `/${version}/store-featured`,
     {},
     { method: "GET" },
-  )) as getFeaturedStoreItems_ResponseData | DefaultErrorsResponse;
+  )) as DefaultApiResponse<getFeaturedStoreItems_ResponseData>;
 }
 export interface getFeaturedStoreItems_ResponseData {
   FeaturedBundle: {
@@ -19,47 +19,41 @@ export interface getFeaturedStoreItems_ResponseData {
       DataAssetID: string;
       DurationRemainingInSeconds: number;
       ID: string;
-      Items: [
-        {
-          BasePrice: number;
-          CurrencyID: string;
-          DiscountPercent: number;
-          DiscountedPrice: number;
-          IsPromoItem: boolean;
-          Item: {
-            Amount: number;
-            ItemID: string;
-            ItemTypeID: string;
-          };
-        },
-      ];
+      Items: {
+        BasePrice: number;
+        CurrencyID: string;
+        DiscountPercent: number;
+        DiscountedPrice: number;
+        IsPromoItem: boolean;
+        Item: {
+          Amount: number;
+          ItemID: string;
+          ItemTypeID: string;
+        };
+      }[];
       TotalDiscountPercent: number;
       WholesaleOnly: boolean;
     };
     BundleRemainingDurationInSeconds: number;
-    Bundles: [
-      {
+    Bundles: {
+      CurrencyID: string;
+      DataAssetID: string;
+      DurationRemainingInSeconds: number;
+      ID: string;
+      Items: {
+        BasePrice: number;
         CurrencyID: string;
-        DataAssetID: string;
-        DurationRemainingInSeconds: number;
-        ID: string;
-        Items: [
-          {
-            BasePrice: number;
-            CurrencyID: string;
-            DiscountPercent: number;
-            DiscountedPrice: number;
-            IsPromoItem: boolean;
-            Item: {
-              Amount: number;
-              ItemID: string;
-              ItemTypeID: string;
-            };
-          },
-        ];
-        TotalDiscountPercent: number;
-        WholesaleOnly: boolean;
-      },
-    ];
+        DiscountPercent: number;
+        DiscountedPrice: number;
+        IsPromoItem: boolean;
+        Item: {
+          Amount: number;
+          ItemID: string;
+          ItemTypeID: string;
+        };
+      }[];
+      TotalDiscountPercent: number;
+      WholesaleOnly: boolean;
+    }[];
   };
 }
