@@ -1,3 +1,4 @@
+import type { Affinity } from "../../types/affinity.type";
 import { v1_getStoredMatchesByName } from "./getStoredMatchesByName";
 import { v1_getStoredMatchesByPuuid } from "./getStoredMatchesByPuuid";
 
@@ -15,7 +16,7 @@ export class v1_StoredMatchesCategory {
    * @returns Stored match history retrieved successfully
    */
   async getByName(
-    affinity: string,
+    affinity: Affinity,
     name: string,
     tag: string,
     mode?: string,
@@ -43,7 +44,7 @@ export class v1_StoredMatchesCategory {
    * @returns Stored match history retrieved successfully
    */
   async getByPuuid(
-    affinity: string,
+    affinity: Affinity,
     puuid: string,
     mode?: string,
     map?: string,

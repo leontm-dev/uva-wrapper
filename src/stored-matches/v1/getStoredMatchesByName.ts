@@ -1,8 +1,5 @@
 import { doApiRequest } from "../../lib/request-handler";
-import {
-  DefaultApiResponse,
-  DefaultErrorsResponse,
-} from "../../types/response.type";
+import type { DefaultApiResponse } from "../../types/response.type";
 
 export async function v1_getStoredMatchesByName(
   apiKey: string,
@@ -18,16 +15,14 @@ export async function v1_getStoredMatchesByName(
     `/valorant/v1/stored-matches/${affinity}/${name}/${tag}`,
     { mode, map, size: size?.toString() },
     { method: "GET" },
-  )) as
-    | (DefaultApiResponse<v1_getStoredMatchesByName[]> & {
-        results: {
-          after: number;
-          before: number;
-          returned: number;
-          total: number;
-        };
-      })
-    | DefaultErrorsResponse;
+  )) as DefaultApiResponse<v1_getStoredMatchesByName[]> & {
+    results: {
+      after: number;
+      before: number;
+      returned: number;
+      total: number;
+    };
+  };
 }
 
 export interface v1_getStoredMatchesByName {
