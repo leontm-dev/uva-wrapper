@@ -1,8 +1,5 @@
 import { doApiRequest } from "../../lib/request-handler";
-import {
-  DefaultApiResponse,
-  DefaultErrorsResponse,
-} from "../../types/response.type";
+import type { DefaultApiResponse } from "../../types/response.type";
 
 export async function v1_getStoredMMRHistoryByName(
   apiKey: string,
@@ -16,16 +13,14 @@ export async function v1_getStoredMMRHistoryByName(
     `/valorant/v1/stored-mmr-history/${affinity}/${name}/${tag}`,
     { size: size?.toString() },
     { method: "GET" },
-  )) as
-    | (DefaultApiResponse<v1_getStoredMMRHistoryByName[]> & {
-        results: {
-          after: number;
-          before: number;
-          returned: number;
-          total: number;
-        };
-      })
-    | DefaultErrorsResponse;
+  )) as DefaultApiResponse<v1_getStoredMMRHistoryByName[]> & {
+    results: {
+      after: number;
+      before: number;
+      returned: number;
+      total: number;
+    };
+  };
 }
 export interface v1_getStoredMMRHistoryByName {
   date: string;

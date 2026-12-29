@@ -1,3 +1,4 @@
+import type { Affinity } from "../../types/affinity.type";
 import { v1_getStoredMMRHistoryByName } from "./getStoredMMRHistoryByName";
 import { v1_getStoredMMRHistoryByPuuid } from "./getStoredMMRHistoryByPuuid";
 
@@ -12,7 +13,12 @@ export class v1_StoredMMRHistoryCategory {
    * @param size Number of results (optional)
    * @returns Stored MMR history retrieved successfully
    */
-  async getByName(affinity: string, name: string, tag: string, size?: number) {
+  async getByName(
+    affinity: Affinity,
+    name: string,
+    tag: string,
+    size?: number,
+  ) {
     return await v1_getStoredMMRHistoryByName(
       this.apiKey,
       affinity,
@@ -29,7 +35,7 @@ export class v1_StoredMMRHistoryCategory {
    * @param size Number of results (optional)
    * @returns Stored MMR history retrieved successfully
    */
-  async getByPuuid(affinity: string, puuid: string, size?: number) {
+  async getByPuuid(affinity: Affinity, puuid: string, size?: number) {
     return await v1_getStoredMMRHistoryByPuuid(
       this.apiKey,
       affinity,
