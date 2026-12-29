@@ -5,7 +5,7 @@ export async function v2_getVlrPlayer(
   player: number,
   timespan?: "30d" | "60d" | "90d" | "all",
 ) {
-  return await doApiRequest(
+  return await doApiRequest<v2_getVlrPlayer_ResponseData>(
     apiKey,
     `/valorant/v2/esports/vlr/players/${player}`,
     { timespan },
