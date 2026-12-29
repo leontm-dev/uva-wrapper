@@ -1,3 +1,5 @@
+import type { Affinity } from "../../types/affinity.type";
+import type { Platform } from "../../types/platform.type";
 import { v2_getMMRHistoryByName } from "./getMMRHistoryByName";
 import { v2_getMMRHistoryByPuuid } from "./getMMRHistoryByPuuid";
 
@@ -13,8 +15,8 @@ export class v2_MMRHistoryCategory {
    * @returns MMR history retrieved successfully
    */
   async getByName(
-    affinity: string,
-    platform: string,
+    affinity: Affinity,
+    platform: Platform,
     name: string,
     tag: string,
   ) {
@@ -34,7 +36,7 @@ export class v2_MMRHistoryCategory {
    * @param puuid Player UUID
    * @returns MMR history retrieved successfully
    */
-  async getByPuuid(affinity: string, platform: string, puuid: string) {
+  async getByPuuid(affinity: Affinity, platform: Platform, puuid: string) {
     return await v2_getMMRHistoryByPuuid(
       this.apiKey,
       affinity,
