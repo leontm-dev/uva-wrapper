@@ -14,7 +14,7 @@ import { PremiumCategory } from "./premium";
 import { StoreCategory } from "./store";
 import { StoredMatchesCategory } from "./stored-matches";
 import { StoredMMRHistoryCategory } from "./stored-mmr-history";
-import {
+import type {
   DefaultApiResponse,
   DefaultErrorsResponse,
 } from "./types/response.type";
