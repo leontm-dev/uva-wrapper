@@ -1,4 +1,6 @@
+import { AccoladesCategory } from "./accolades";
 import { AccountCategory } from "./account";
+import { AgentMasteryCategory } from "./agent-mastery";
 import { CrosshairCategory } from "./crosshair";
 import { EsportsCategory } from "./esports";
 import { LeaderboardCategory } from "./leaderboard";
@@ -14,12 +16,13 @@ import { PremiumCategory } from "./premium";
 import { StoreCategory } from "./store";
 import { StoredMatchesCategory } from "./stored-matches";
 import { StoredMMRHistoryCategory } from "./stored-mmr-history";
-import type { DefaultApiResponse, DefaultErrorsResponse } from "./types/response.type";
 import { VlrCategory } from "./vlr";
 export declare class UnofficialValorantAPI {
     private readonly apiKey;
     constructor(apiKey: string);
+    Accolades: AccoladesCategory;
     Account: AccountCategory;
+    AgentMastery: AgentMasteryCategory;
     Crosshair: CrosshairCategory;
     Esports: EsportsCategory;
     Leaderboard: LeaderboardCategory;
@@ -37,4 +40,3 @@ export declare class UnofficialValorantAPI {
     Stored_MMR_History: StoredMMRHistoryCategory;
     Vlr: VlrCategory;
 }
-export declare function isError(response: DefaultApiResponse<any> | DefaultErrorsResponse): boolean;

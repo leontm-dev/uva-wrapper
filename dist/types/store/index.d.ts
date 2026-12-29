@@ -8,6 +8,7 @@ export declare class StoreCategory {
      */
     getFeaturedItems(version: "v1" | "v2"): Promise<import("../types/response.type").DefaultApiResponse<import("./getFeaturedStoreItems").getFeaturedStoreItems_ResponseData>>;
     /**
+     * @deprecated
      * @link https://docs.henrikdev.xyz/api-reference/valorant/get-store-offers
      * @param version API version (v1, v2)
      * @returns Store offers retrieved successfully

@@ -47,6 +47,81 @@ async function doApiRequest(apiKey, url, query, init) {
   return responseBody;
 }
 
+// src/accolades/v1/getAccolades.ts
+async function v1_getAccolades(apiKey, affinity, platform, name, tag) {
+  return await doApiRequest(
+    apiKey,
+    `/valorant/v1/accolades/${affinity}/${platform}/${name}/${tag}`,
+    {},
+    { method: "GET" }
+  );
+}
+
+// src/accolades/v1/getAccoladesByPuuid.ts
+async function v1_getAccoladesByPuuid(apiKey, affinity, platform, puuid) {
+  return await doApiRequest(
+    apiKey,
+    `/valorant/v1//by-puuid/accolades/${affinity}/${platform}/${puuid}`
+  );
+}
+
+// src/accolades/v1/index.ts
+var v1_AccoladesCategory = class {
+  constructor(apiKey) {
+    this.apiKey = apiKey;
+  }
+  apiKey;
+  /**
+     * @link https://docs.henrikdev.xyz/api-reference/valorant/get-player-accolades-by-puuid-v1
+     * @param affinity Region/affinity; case-insensitive
+  Valorant affinity. Inputs are case-insensitive.
+  Available options: na, 
+  eu, 
+  ap, 
+  kr, 
+  br, 
+  latam 
+     * @param platform Platform; case-insensitive
+  Public Valorant platform. Inputs are case-insensitive; individual console brands are not accepted.
+     * @param puuid Player UUID
+     * @returns Accolades retrieved successfully
+     */
+  async getByPuuid(affinity, platform, puuid) {
+    return await v1_getAccoladesByPuuid(this.apiKey, affinity, platform, puuid);
+  }
+  /**
+     * @link https://docs.henrikdev.xyz/api-reference/valorant/get-player-accolades-by-name-v1
+     * @param affinity Region/affinity; case-insensitive
+  Valorant affinity. Inputs are case-insensitive.
+  Available options: na, 
+  eu, 
+  ap, 
+  kr, 
+  br, 
+  latam 
+     * @param platform Platform; case-insensitive
+  Public Valorant platform. Inputs are case-insensitive; individual console brands are not accepted.
+  Available options: pc, 
+  console 
+     * @param name Riot ID name
+     * @param tag Riot ID tag
+     * @returns Accolades retrieved successfully
+     */
+  async get(affinity, platform, name, tag) {
+    return await v1_getAccolades(this.apiKey, affinity, platform, name, tag);
+  }
+};
+
+// src/accolades/index.ts
+var AccoladesCategory = class {
+  constructor(apiKey) {
+    this.apiKey = apiKey;
+    this.v1 = new v1_AccoladesCategory(this.apiKey);
+  }
+  apiKey;
+  v1;
+};
+
 // src/account/v1/getAccount.ts
 async function v1_getAccount(apiKey, name, tag, force) {
   return await doApiRequest(
@@ -151,6 +226,172 @@ var AccountCategory = class {
   apiKey;
   v1;
   v2;
+};
+
+// src/agent-mastery/v1/get.ts
+async function v1_getAgentMastery(apiKey, affinity, platform, name, tag, agentId) {
+  return await doApiRequest(
+    apiKey,
+    `/valorant/v1/agent-mastery/${affinity}/${platform}/${name}/${tag}/${agentId}`,
+    {},
+    { method: "GET" }
+  );
+}
+
+// src/agent-mastery/v1/getAll.ts
+async function v1_getAllAgentMastery(apiKey, affinity, platform, name, tag) {
+  return await doApiRequest(
+    apiKey,
+    `/valorant/v1/agent-mastery/${affinity}/${platform}/${name}/${tag}`,
+    {},
+    { method: "GET" }
+  );
+}
+
+// src/agent-mastery/v1/getAllByPuuid.ts
+async function v1_getAllAgentMasteryByPuuid(apiKey, affinity, platform, puuid) {
+  return await doApiRequest(
+    apiKey,
+    `/valorant/v1/by-puuid/agent-mastery/${affinity}/${platform}/${puuid}`,
+    {},
+    { method: "GET" }
+  );
+}
+
+// src/agent-mastery/v1/getByPuuid.ts
+async function v1_getAgentMasteryByPuuid(apiKey, affinity, platform, puuid, agentId) {
+  return await doApiRequest(
+    apiKey,
+    `/valorant/v1/by-puuid/agent-mastery/${affinity}/${platform}/${puuid}/${agentId}`,
+    {},
+    { method: "GET" }
+  );
+}
+
+// src/agent-mastery/v1/index.ts
+var v1_AgentMasteryCategory = class {
+  constructor(apiKey) {
+    this.apiKey = apiKey;
+  }
+  apiKey;
+  /**
+     * @link https://docs.henrikdev.xyz/api-reference/valorant/get-all-agent-mastery-by-name-v1
+     * @param affinity Region/affinity; case-insensitive
+  Valorant affinity. Inputs are case-insensitive.
+  Available options: na, 
+  eu, 
+  ap, 
+  kr, 
+  br, 
+  latam 
+     * @param platform Platform; case-insensitive
+  Public Valorant platform. Inputs are case-insensitive; individual console brands are not accepted.
+  Available options: pc, 
+  console 
+     * @param name Riot ID name
+     * @param tag Riot ID tag
+     * @returns Mastery retrieved successfully
+     */
+  async getAll(affinity, platform, name, tag) {
+    return await v1_getAllAgentMastery(
+      this.apiKey,
+      affinity,
+      platform,
+      name,
+      tag
+    );
+  }
+  /**
+     * @link https://docs.henrikdev.xyz/api-reference/valorant/get-all-agent-mastery-by-puuid-v1
+     * @param affinity Region/affinity; case-insensitive
+  Valorant affinity. Inputs are case-insensitive.
+  Available options: na, 
+  eu, 
+  ap, 
+  kr, 
+  br, 
+  latam 
+     * @param platform Platform; case-insensitive
+  Public Valorant platform. Inputs are case-insensitive; individual console brands are not accepted.
+  Available options: pc, 
+  console 
+     * @param puuid Player UUID
+     * @returns Mastery retrieved successfully
+     */
+  async getAllByPuuid(affinity, platform, puuid) {
+    return await v1_getAllAgentMasteryByPuuid(
+      this.apiKey,
+      affinity,
+      platform,
+      puuid
+    );
+  }
+  /**
+     * @link https://docs.henrikdev.xyz/api-reference/valorant/get-agent-mastery-by-name-v1
+     * @param affinity Region/affinity; case-insensitive
+  Valorant affinity. Inputs are case-insensitive.
+  Available options: na, 
+  eu, 
+  ap, 
+  kr, 
+  br, 
+  latam 
+     * @param platform Platform; case-insensitive
+  Public Valorant platform. Inputs are case-insensitive; individual console brands are not accepted.
+  Available options: pc, 
+  console 
+     * @param name Riot ID name
+     * @param tag Riot ID tag
+     * @param agentId Agent UUID
+     * @returns Mastery retrieved successfully
+     */
+  async get(affinity, platform, name, tag, agentId) {
+    return await v1_getAgentMastery(
+      this.apiKey,
+      affinity,
+      platform,
+      name,
+      tag,
+      agentId
+    );
+  }
+  /**
+     * @link https://docs.henrikdev.xyz/api-reference/valorant/get-agent-mastery-by-puuid-v1
+     * @param affinity Region/affinity; case-insensitive
+  Valorant affinity. Inputs are case-insensitive.
+  Available options: na, 
+  eu, 
+  ap, 
+  kr, 
+  br, 
+  latam 
+     * @param platform Platform; case-insensitive
+  Public Valorant platform. Inputs are case-insensitive; individual console brands are not accepted.
+  Available options: pc, 
+  console 
+     * @param puuid Player UUID
+     * @param agentId Mastery retrieved successfully
+     * @returns Mastery retrieved successfully
+     */
+  async getByPuuid(affinity, platform, puuid, agentId) {
+    return await v1_getAgentMasteryByPuuid(
+      this.apiKey,
+      affinity,
+      platform,
+      puuid,
+      agentId
+    );
+  }
+};
+
+// src/agent-mastery/index.ts
+var AgentMasteryCategory = class {
+  constructor(apiKey) {
+    this.apiKey = apiKey;
+    this.v1 = new v1_AgentMasteryCategory(apiKey);
+  }
+  apiKey;
+  v1;
 };
 
 // src/crosshair/v1/generateCrosshairImage.ts
@@ -492,7 +733,7 @@ var v3_MatchesCategory = class {
 async function v4_getMatchesByName(apiKey, affinity, platform, name, tag, mode, map, size, start) {
   return await doApiRequest(
     apiKey,
-    `/valorant/valorant/v4/matches/${affinity}/${platform}/${name}/${tag}`,
+    `/valorant/v4/matches/${affinity}/${platform}/${name}/${tag}`,
     {
       mode,
       map,
@@ -907,7 +1148,7 @@ var MMRCategory = class {
 async function v1_getMMRHistoryByName(apiKey, affinity, name, tag) {
   return await doApiRequest(
     apiKey,
-    `/valorant/valorant/v1/mmr-history/${affinity}/${name}/${tag}`,
+    `/valorant/v1/mmr-history/${affinity}/${name}/${tag}`,
     {},
     { method: "GET" }
   );
@@ -954,7 +1195,7 @@ var v1_MMRHistoryCategory = class {
 async function v2_getMMRHistoryByName(apiKey, affinity, platform, name, tag) {
   return await doApiRequest(
     apiKey,
-    `/valorant/valorant/v2/mmr-history/${affinity}/${platform}/${name}/${tag}`,
+    `/valorant/v2/mmr-history/${affinity}/${platform}/${name}/${tag}`,
     {},
     { method: "GET" }
   );
@@ -1318,7 +1559,7 @@ var PremiumCategory = class {
 async function getFeaturedStoreItems(apiKey, version) {
   return await doApiRequest(
     apiKey,
-    `/${version}/store-featured`,
+    `/valorant/${version}/store-featured`,
     {},
     { method: "GET" }
   );
@@ -1328,7 +1569,7 @@ async function getFeaturedStoreItems(apiKey, version) {
 async function getStoreOffers(apiKey, version) {
   return await doApiRequest(
     apiKey,
-    `/${version}/store-offers`,
+    `/valorant/${version}/store-offers`,
     {},
     { method: "GET" }
   );
@@ -1349,6 +1590,7 @@ var StoreCategory = class {
     return await getFeaturedStoreItems(this.apiKey, version);
   }
   /**
+   * @deprecated
    * @link https://docs.henrikdev.xyz/api-reference/valorant/get-store-offers
    * @param version API version (v1, v2)
    * @returns Store offers retrieved successfully
@@ -1500,7 +1742,7 @@ var v1_StoredMMRHistoryCategory = class {
 async function v2_getStoredMMRHistoryByName(apiKey, affinity, platform, name, tag, size) {
   return await doApiRequest(
     apiKey,
-    `/v2/stored-mmr-history/${affinity}/${platform}/${name}/${tag}`,
+    `/valorant/v2/stored-mmr-history/${affinity}/${platform}/${name}/${tag}`,
     { size: size?.toString() },
     { method: "GET" }
   );
@@ -1743,7 +1985,9 @@ var VlrCategory = class {
 var UnofficialValorantAPI = class {
   constructor(apiKey) {
     this.apiKey = apiKey;
+    this.Accolades = new AccoladesCategory(this.apiKey);
     this.Account = new AccountCategory(this.apiKey);
+    this.AgentMastery = new AgentMasteryCategory(this.apiKey);
     this.Crosshair = new CrosshairCategory(this.apiKey);
     this.Esports = new EsportsCategory(this.apiKey);
     this.Leaderboard = new LeaderboardCategory(this.apiKey);
@@ -1762,7 +2006,9 @@ var UnofficialValorantAPI = class {
     this.Vlr = new VlrCategory(this.apiKey);
   }
   apiKey;
+  Accolades;
   Account;
+  AgentMastery;
   Crosshair;
   Esports;
   Leaderboard;
@@ -1780,12 +2026,7 @@ var UnofficialValorantAPI = class {
   Stored_MMR_History;
   Vlr;
 };
-function isError(response) {
-  if (Object.getOwnPropertyNames(response).includes("errors")) return true;
-  return !(Object.getOwnPropertyNames(response).includes("data") && Object.getOwnPropertyNames(response).includes("status"));
-}
 export {
-  UnofficialValorantAPI,
-  isError
+  UnofficialValorantAPI
 };
 //# sourceMappingURL=index.js.map
