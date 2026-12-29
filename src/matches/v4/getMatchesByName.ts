@@ -7,6 +7,7 @@ export async function v4_getMatchesByName(
   name: string,
   tag: string,
   mode?: string,
+  queue?: string,
   map?: string,
   size?: number,
   start?: number,
@@ -16,6 +17,7 @@ export async function v4_getMatchesByName(
     `/valorant/v4/matches/${affinity}/${platform}/${name}/${tag}`,
     {
       mode,
+      queue,
       map,
       size: size?.toString(),
       start: start?.toString(),

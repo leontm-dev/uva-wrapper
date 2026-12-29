@@ -6,6 +6,7 @@ export async function v4_getMatchesByPuuid(
   platform: string,
   puuid: string,
   mode?: string,
+  queue?: string,
   map?: string,
   size?: number,
   start?: number,
@@ -15,6 +16,7 @@ export async function v4_getMatchesByPuuid(
     `/valorant/v4/by-puuid/matches/${affinity}/${platform}/${puuid}`,
     {
       mode,
+      queue,
       map,
       size: size?.toString(),
       start: start?.toString(),
