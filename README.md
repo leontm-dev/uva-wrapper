@@ -4,9 +4,9 @@ A type-safe api wrapper for the unofficial-valorant-api (uva) by Henrik3.
 
 ## Currently supported versions
 
-Newest version: **v4.9.0**
+Newest version: **v4.10.0**
 
-Changelog: [https://docs.henrikdev.xyz/valorant/changes/v4.9.0](https://docs.henrikdev.xyz/valorant/changes/v4.9.0)
+Changelog: [https://docs.henrikdev.xyz/valorant/changes/v4.9.0](https://docs.henrikdev.xyz/valorant/changes/v4.10.0)
 
 ## Installation
 
