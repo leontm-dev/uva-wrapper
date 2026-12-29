@@ -1,5 +1,6 @@
 import { AccoladesCategory } from "./accolades";
 import { AccountCategory } from "./account";
+import { AgentMasteryCategory } from "./agent-mastery";
 import { CrosshairCategory } from "./crosshair";
 import { EsportsCategory } from "./esports";
 import { LeaderboardCategory } from "./leaderboard";
@@ -25,6 +26,7 @@ export class UnofficialValorantAPI {
   constructor(private readonly apiKey: string) {
     this.Accolades = new AccoladesCategory(this.apiKey);
     this.Account = new AccountCategory(this.apiKey);
+    this.AgentMastery = new AgentMasteryCategory(this.apiKey);
     this.Crosshair = new CrosshairCategory(this.apiKey);
     this.Esports = new EsportsCategory(this.apiKey);
     this.Leaderboard = new LeaderboardCategory(this.apiKey);
@@ -45,6 +47,7 @@ export class UnofficialValorantAPI {
 
   Accolades: AccoladesCategory;
   Account: AccountCategory;
+  AgentMastery: AgentMasteryCategory;
   Crosshair: CrosshairCategory;
   Esports: EsportsCategory;
   Leaderboard: LeaderboardCategory;
