@@ -1,3 +1,5 @@
+import type { Affinity } from "../../types/affinity.type";
+import { Platform } from "../../types/platform.type";
 import { v1_getContent } from "./getContent";
 import { v1_getGameVersion } from "./getGameVersion";
 import { v1_getQueueStatus } from "./getQueueStatus";
@@ -23,7 +25,7 @@ export class v1_MiscCategory {
    * @param affinity Region/affinity (e.g., na, eu, ap, kr)
    * @returns Status retrieved successfully
    */
-  async getStatus(affinity: string) {
+  async getStatus(affinity: Affinity) {
     return await v1_getStatus(this.apiKey, affinity);
   }
 
@@ -32,7 +34,7 @@ export class v1_MiscCategory {
    * @param affinity Region/affinity (e.g., na, eu, ap, kr)
    * @returns Queue status retrieved successfully
    */
-  async getQueueStatus(affinity: string) {
+  async getQueueStatus(affinity: Affinity) {
     return await v1_getQueueStatus(this.apiKey, affinity);
   }
 
@@ -41,7 +43,7 @@ export class v1_MiscCategory {
    * @param affinity Region/affinity (e.g., na, eu, ap, kr)
    * @returns Version data retrieved successfully
    */
-  async getGameVersion(affinity: string) {
+  async getGameVersion(affinity: Affinity) {
     return await v1_getGameVersion(this.apiKey, affinity);
   }
 
@@ -67,18 +69,18 @@ export class v1_MiscCategory {
 
   /**
    * @link https://docs.henrikdev.xyz/api-reference/valorant/get-raw-riot-api-data-v1
-   * @param region
-   * @param type
-   * @param value
-   * @param platform
+   * @param region Valorant affinity. Inputs are case-insensitive.
+   * @param type Raw Riot resource. Values are case-sensitive.
+   * @param value A UUID string or a nonempty UUID array. Matchdetails fetches every array entry; all other resource types use only the first entry.
+   * @param platform Public Valorant platform. Inputs are case-insensitive; individual console brands are not accepted.
    * @param queries
    * @returns Raw Riot API data retrieved successfully
    */
   async getRawRiotAPIData(
-    region: string,
-    type: string,
+    region: Affinity,
+    type: "matchdetails" | "matchhistory" | "mmr" | "competitiveupdates",
     value: string | string[],
-    platform: string | null,
+    platform: Platform | null = Platform.PC,
     queries: string | null,
   ) {
     return await v1_getRawRiotAPIData(
