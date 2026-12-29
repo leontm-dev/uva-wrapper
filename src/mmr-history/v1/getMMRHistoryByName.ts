@@ -9,7 +9,7 @@ export async function v1_getMMRHistoryByName(
 ) {
   return (await doApiRequest(
     apiKey,
-    `/valorant/valorant/v1/mmr-history/${affinity}/${name}/${tag}`,
+    `/valorant/v1/mmr-history/${affinity}/${name}/${tag}`,
     {},
     { method: "GET" },
   )) as DefaultApiResponse<v1_getMMRHistoryByName_ResponseData[]> & {
