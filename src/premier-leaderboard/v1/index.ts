@@ -1,3 +1,4 @@
+import type { Affinity } from "../../types/affinity.type";
 import { v1_getPremierLeaderboard } from "./getPremierLeaderboard";
 
 export class v1_PremierLeaderboardCategory {
@@ -12,7 +13,7 @@ export class v1_PremierLeaderboardCategory {
    * @returns Premier leaderboard retrieved successfully
    */
   async get(
-    affinity: string,
+    affinity: Affinity,
     conference?: string,
     division?: string,
     season?: string,
