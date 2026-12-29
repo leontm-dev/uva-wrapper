@@ -1,3 +1,5 @@
+import type { Affinity } from "../../types/affinity.type";
+import type { Platform } from "../../types/platform.type";
 import { v2_getStoredMMRHistoryByName } from "./getStoredMMRHistoryByName";
 import { v2_getStoredMMRHistoryByPuuid } from "./getStoredMMRHistoryByPuuid";
 
@@ -14,8 +16,8 @@ export class v2_StoredMMRHistoryCategory {
    * @returns Stored MMR history retrieved successfully
    */
   async getByName(
-    affinity: string,
-    platform: string,
+    affinity: Affinity,
+    platform: Platform,
     name: string,
     tag: string,
     size?: number,
@@ -39,8 +41,8 @@ export class v2_StoredMMRHistoryCategory {
    * @returns Stored MMR history retrieved successfully
    */
   async getByPuuid(
-    affinity: string,
-    platform: string,
+    affinity: Affinity,
+    platform: Platform,
     puuid: string,
     size?: number,
   ) {
