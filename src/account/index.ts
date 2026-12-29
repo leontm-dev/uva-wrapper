@@ -2,7 +2,7 @@ import { v1_AccountCategory } from "./v1";
 import { v2_AccountCategory } from "./v2";
 
 export class AccountCategory {
-  constructor(public apiKey: string) {
+  constructor(private readonly apiKey: string) {
     this.v1 = new v1_AccountCategory(this.apiKey);
     this.v2 = new v2_AccountCategory(this.apiKey);
   }

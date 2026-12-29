@@ -1,7 +1,7 @@
 import { v1_AccoladesCategory } from "./v1";
 
 export class AccoladesCategory {
-  constructor(public apiKey: string) {
+  constructor(private readonly apiKey: string) {
     this.v1 = new v1_AccoladesCategory(this.apiKey);
   }
 
