@@ -1,11 +1,13 @@
 import { describe, expect, test } from "bun:test";
 import { UnofficialValorantAPI } from "../../../src";
+import { Affinity } from "../../../src/types/affinity.type";
+import { Platform } from "../../../src/types/platform.type";
 
 describe("v3_LeaderboardCategory.get", () => {
   const v3 = new UnofficialValorantAPI(process.env.KEY || "").Leaderboard.v3;
 
   test("responds with proper data", async () => {
-    const result = await v3.get("eu", "pc");
+    const result = await v3.get(Affinity.Europe, Platform.PC);
 
     expect(result.data).toBeDefined();
     expect(result.status).toBeNumber();

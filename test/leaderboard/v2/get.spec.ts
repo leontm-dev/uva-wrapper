@@ -1,15 +1,12 @@
 import { describe, expect, test } from "bun:test";
 import { UnofficialValorantAPI } from "../../../src";
+import { Affinity } from "../../../src/types/affinity.type";
 
 describe("v2_LeaderboardCategory.get", () => {
   const v2 = new UnofficialValorantAPI(process.env.KEY || "").Leaderboard.v2;
 
-  test("throws an error for empty inputs", async () => {
-    await expect(v2.get("")).rejects.toThrow();
-  });
-
   test("responds with proper data", async () => {
-    const result = await v2.get("eu");
+    const result = await v2.get(Affinity.Europe);
 
     expect(result.data).toBeDefined();
     expect(result.status).toBeNumber();
