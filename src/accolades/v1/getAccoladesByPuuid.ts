@@ -10,7 +10,7 @@ export async function v1_getAccoladesByPuuid(
 ) {
   return await doApiRequest<v1_getAccoladesByPuuid_ResponseData>(
     apiKey,
-    `/valorant/v1/accolades/${affinity}/${platform}/${puuid}`,
+    `/valorant/v1//by-puuid/accolades/${affinity}/${platform}/${puuid}`,
   );
 }
 
