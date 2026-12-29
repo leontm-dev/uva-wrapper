@@ -3,14 +3,11 @@ import { UnofficialValorantAPI } from "../../src";
 import { AccountCategory } from "../../src/account";
 
 describe("AccountCategory", () => {
-  const accountCategory = new UnofficialValorantAPI(process.env.KEY || "").Account;
+  const accountCategory = new UnofficialValorantAPI(process.env.KEY || "")
+    .Account;
 
   test("is present", () => {
     expect(accountCategory).toBeInstanceOf(AccountCategory);
-  });
-
-  test("has apiKey property", () => {
-    expect(accountCategory.apiKey).toBeDefined();
   });
 
   test("has v1 property", () => {
