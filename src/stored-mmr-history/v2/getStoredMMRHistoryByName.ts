@@ -11,7 +11,7 @@ export async function v2_getStoredMMRHistoryByName(
 ) {
   return (await doApiRequest(
     apiKey,
-    `/v2/stored-mmr-history/${affinity}/${platform}/${name}/${tag}`,
+    `/valorant/v2/stored-mmr-history/${affinity}/${platform}/${name}/${tag}`,
     { size: size?.toString() },
     { method: "GET" },
   )) as DefaultApiResponse<v2_getStoredMMRHistoryByName[]> & {
