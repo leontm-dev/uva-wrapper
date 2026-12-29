@@ -34,7 +34,10 @@ describe("v2_MatchDetailsCategory.get", () => {
     expect(result.data.metadata.rounds_played).toBeNumber();
     expect(result.data.metadata.season_id).toBeString();
     expect(result.data.observers).toBeArray();
-    expect(result.data.players).toBeArray();
+    expect(result.data.players).toBeObject();
+    expect(result.data.players.all_players).toBeArray();
+    expect(result.data.players.blue).toBeArray();
+    expect(result.data.players.red).toBeArray();
     expect(result.data.rounds).toBeArray();
     expect(result.data.teams).toBeObject();
     expect(result.data.teams.blue).toBeObject();
