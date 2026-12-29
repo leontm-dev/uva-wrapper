@@ -1,3 +1,4 @@
+import { AccoladesCategory } from "./accolades";
 import { AccountCategory } from "./account";
 import { CrosshairCategory } from "./crosshair";
 import { EsportsCategory } from "./esports";
@@ -22,6 +23,7 @@ import { VlrCategory } from "./vlr";
 
 export class UnofficialValorantAPI {
   constructor(private readonly apiKey: string) {
+    this.Accolades = new AccoladesCategory(this.apiKey);
     this.Account = new AccountCategory(this.apiKey);
     this.Crosshair = new CrosshairCategory(this.apiKey);
     this.Esports = new EsportsCategory(this.apiKey);
@@ -41,6 +43,7 @@ export class UnofficialValorantAPI {
     this.Vlr = new VlrCategory(this.apiKey);
   }
 
+  Accolades: AccoladesCategory;
   Account: AccountCategory;
   Crosshair: CrosshairCategory;
   Esports: EsportsCategory;
