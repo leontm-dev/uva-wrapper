@@ -7,7 +7,7 @@ export async function getFeaturedStoreItems(
 ) {
   return (await doApiRequest(
     apiKey,
-    `/${version}/store-featured`,
+    `/valorant/${version}/store-featured`,
     {},
     { method: "GET" },
   )) as DefaultApiResponse<getFeaturedStoreItems_ResponseData>;

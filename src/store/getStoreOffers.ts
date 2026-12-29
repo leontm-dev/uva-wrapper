@@ -3,7 +3,7 @@ import { doApiRequest } from "../lib/request-handler";
 export async function getStoreOffers(apiKey: string, version: "v1" | "v2") {
   return await doApiRequest<getStoreOffers_ResponseData>(
     apiKey,
-    `/${version}/store-offers`,
+    `/valorant/${version}/store-offers`,
     {},
     { method: "GET" },
   );
