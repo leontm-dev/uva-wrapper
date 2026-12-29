@@ -1,8 +1,5 @@
 import { doApiRequest } from "../../lib/request-handler";
-import {
-  DefaultApiResponse,
-  DefaultErrorsResponse,
-} from "../../types/response.type";
+import type { DefaultApiResponse } from "../../types/response.type";
 
 export async function v3_getLeaderboard(
   apiKey: string,
@@ -19,16 +16,14 @@ export async function v3_getLeaderboard(
     `/valorant/v3/leaderboard/${affinity}/${platform}`,
     { season, size: size?.toString(), page: page?.toString(), name, tag },
     { method: "GET" },
-  )) as
-    | (DefaultApiResponse<v3_getLeaderboard_ResponseData> & {
-        results: {
-          after: number;
-          before: number;
-          returned: number;
-          total: number;
-        };
-      })
-    | DefaultErrorsResponse;
+  )) as DefaultApiResponse<v3_getLeaderboard_ResponseData> & {
+    results: {
+      after: number;
+      before: number;
+      returned: number;
+      total: number;
+    };
+  };
 }
 export interface v3_getLeaderboard_ResponseData {
   players: {

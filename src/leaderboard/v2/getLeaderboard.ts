@@ -1,20 +1,20 @@
 import { doApiRequest } from "../../lib/request-handler";
-import { DefaultErrorsResponse } from "../../types/response.type";
+import type { Affinity } from "../../types/affinity.type";
 
 export async function v2_getLeaderboard(
   apiKey: string,
-  affinity: string,
+  affinity: Affinity,
   season?: string,
   name?: string,
   tag?: string,
   puuid?: string,
 ) {
-  return (await doApiRequest(
+  return await doApiRequest<v2_getLeaderboard_ResponseData>(
     apiKey,
     `/valorant/v2/leaderboard/${affinity}`,
     { season, name, tag, puuid },
     { method: "GET" },
-  )) as v2_getLeaderboard_ResponseData | DefaultErrorsResponse;
+  );
 }
 export interface v2_getLeaderboard_ResponseData {
   immortal_1_threshold: number;

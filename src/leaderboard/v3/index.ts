@@ -1,3 +1,5 @@
+import type { Affinity } from "../../types/affinity.type";
+import type { Platform } from "../../types/platform.type";
 import { v3_getLeaderboard } from "./getLeaderboard";
 
 export class v3_LeaderboardCategory {
@@ -15,8 +17,8 @@ export class v3_LeaderboardCategory {
    * @returns Leaderboard retrieved successfully
    */
   async get(
-    affinity: string,
-    platform: string,
+    affinity: Affinity,
+    platform: Platform,
     season?: string,
     size?: number,
     page?: number,

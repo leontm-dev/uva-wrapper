@@ -1,3 +1,4 @@
+import type { Affinity } from "../../types/affinity.type";
 import { v1_getLeaderboard } from "./getLeaderboard";
 
 export class v1_LeaderboardCategory {
@@ -11,7 +12,7 @@ export class v1_LeaderboardCategory {
    * @param tag Player tag to search for (optional)
    * @returns Leaderboard retrieved successfully
    */
-  async get(affinity: string, season?: string, name?: string, tag?: string) {
+  async get(affinity: Affinity, season?: string, name?: string, tag?: string) {
     return await v1_getLeaderboard(this.apiKey, affinity, season, name, tag);
   }
 }
