@@ -1,22 +1,29 @@
 import { describe, expect, test } from "bun:test";
-import { isError, UnofficialValorantAPI } from "../../../src";
+import { UnofficialValorantAPI } from "../../../src";
 
 describe("v1_AccountCategory.get", () => {
   const v1 = new UnofficialValorantAPI(process.env.KEY || "").Account.v1;
 
-  test("returns proper response on success", async () => {
-    const response = await v1.get("LeonTM", "EUWTM", true);
+  test("returns account data", async () => {
+    const result = await v1.get("LeonTM", "EUWTM", true);
 
-    expect(response).toBeTruthy();
-    expect(isError(response)).toBeFalsy();
-    if (isError(response)) return;
-
-    expect(response.data).toBeDefined();
-    expect(response.data).toBeObject();
-    expect(response.data.name).toBe("LeonTM");
+    expect(result.data).toBeDefined();
+    expect(result.status).toBeNumber();
+    expect(result.data.name).toBe("LeonTM");
+    expect(result.data.tag).toBe("EUWTM");
+    expect(result.data.account_level).toBeNumber();
+    expect(result.data.card).toBeDefined();
+    expect(result.data.card.id).toBeString();
+    expect(result.data.card.large).toBeString();
+    expect(result.data.card.small).toBeString();
+    expect(result.data.card.wide).toBeString();
+    expect(result.data.puuid).toBeString();
+    expect(result.data.region).toBeString();
+    expect(result.data.last_update).toBeString();
+    expect(result.data.last_update_raw).toBeNumber();
   });
 
-  test("throws error on missing account", async () => {
-    expect(await v1.get("LeonTM", "MTWUE", true)).rejects.toThrow();
+  test("throws an error for empty inputs", async () => {
+    await expect(v1.get("", "")).rejects.toThrow();
   });
 });
